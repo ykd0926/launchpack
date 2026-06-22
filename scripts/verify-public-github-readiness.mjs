@@ -23,7 +23,7 @@ const rootPackage = readJson("package.json");
 const corePackage = readJson("packages/launchpack-core/package.json");
 const cliPackage = readJson("packages/launchpack-cli/package.json");
 const readme = readText("README.md");
-const openSourceReadme = readText("docs/open-source-launchpack-readme.md");
+const readmeZh = readText("README.zh-CN.md");
 const gitignore = readText(".gitignore");
 const license = readText("LICENSE");
 const cliSource = readText("packages/launchpack-cli/src/cli.ts");
@@ -44,7 +44,7 @@ assert.match(cliSource, /from "@launchpack\/core"/, "CLI should import @launchpa
 assert.doesNotMatch(cliSource, /\.\.\/\.\.\/launchpack-core\/dist\/index\.js/, "CLI should not import core dist by relative path");
 assert.equal(cliPackage.dependencies?.["@launchpack/core"], "file:../launchpack-core", "CLI should keep local file dependency");
 
-for (const content of [readme, openSourceReadme]) {
+for (const content of [readme, readmeZh]) {
   for (const command of [
     /npm\.cmd run setup:launchpack/,
     /npm\.cmd run build:launchpack/,
@@ -60,12 +60,11 @@ for (const ignoredPath of [
   "node_modules/",
   "dist/",
   ".next/",
-  "apps/web/.next-dev-check/",
-  "apps/web/public/generated/",
-  "docs/generated/",
-  "docs/customer-validation/",
+  ".github/",
+  "apps/web/",
+  "docs/",
   "examples/bugreplay/output/",
-  "scripts/customer-validation/",
+  "packages/personal-signal-research/",
 ]) {
   assert.match(gitignore, new RegExp(escapeRegExp(ignoredPath)), `.gitignore should ignore ${ignoredPath}`);
 }
@@ -74,7 +73,13 @@ const publicCandidates = git(["ls-files", "-co", "--exclude-standard", "-z"])
   .split("\0")
   .filter(Boolean);
 
-const privateOperationalPrefixes = ["docs/customer-validation/", "scripts/customer-validation/"];
+const privateOperationalPrefixes = [
+  ".github/",
+  "apps/web/",
+  "docs/",
+  "packages/personal-signal-research/",
+  "scripts/customer-validation/",
+];
 const privateOperationalHits = publicCandidates.filter((filePath) =>
   privateOperationalPrefixes.some((prefix) => normalizeGitPath(filePath).startsWith(prefix)),
 );
@@ -82,7 +87,7 @@ const privateOperationalHits = publicCandidates.filter((filePath) =>
 assert.deepEqual(
   privateOperationalHits,
   [],
-  "customer-validation drafts, send logs, and SMTP helper scripts must stay out of the public GitHub candidate set",
+  "internal workspace files, app code, customer-validation drafts, and SMTP helper scripts must stay out of the public GitHub candidate set",
 );
 
 const oversized = publicCandidates
@@ -124,7 +129,13 @@ for (const filePath of publicCandidates) {
 assert.deepEqual(secretHits, [], "public candidate files should not contain common secret patterns");
 
 const remotes = git(["remote", "-v"]).trim();
-assert.equal(remotes, "", "repo should not have a remote configured before the user chooses one");
+if (remotes.length > 0) {
+  assert.match(
+    remotes,
+    /github\.com[:/]ykd0926\/launchpack(?:\.git)?/,
+    "repo remote should point to the chosen public GitHub repository",
+  );
+}
 
 console.log("public GitHub readiness verified");
 
@@ -147,10 +158,16 @@ function assertNpxOnlyAfterPublish(content) {
     return;
   }
 
-  const afterIndex = content.lastIndexOf("After npm Publish", npxIndex);
-  const futureIndex = content.lastIndexOf("future npm release", npxIndex);
+  const allowedSectionMarkers = [
+    "After npm Publish",
+    "future npm release",
+    "npm 状态",
+    "未来发布后",
+    "当前还没有发布 npm 包",
+  ];
+  const markerIndex = Math.max(...allowedSectionMarkers.map((marker) => content.lastIndexOf(marker, npxIndex)));
   assert.ok(
-    afterIndex !== -1 || futureIndex !== -1,
+    markerIndex !== -1,
     "`npx launchpack` may only appear in an After npm Publish / future npm release section",
   );
 }

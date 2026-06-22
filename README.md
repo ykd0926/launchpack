@@ -1,72 +1,160 @@
-# Launch Pack Compiler
+# LaunchPack
 
-Turn your README, website copy, and screenshots into an evidence-backed launch pack.
+[中文说明](./README.zh-CN.md)
 
-Launch Pack Compiler is a local CLI/SDK preview for the open-source compiler slice of:
+Stop rewriting launch copy by hand. Turn your README and website into launch-ready posts, Product Hunt copy, FAQs, and landing page angles.
 
-`product materials -> truth model -> launch distribution pack`
+LaunchPack is a local CLI/SDK preview for product teams that already have rough launch materials but keep rewriting the same story for every channel. It turns structured product notes into a reviewable launch pack and flags weak claims before you publish.
 
-The open-source preview is deliberately narrow: local compiler, schema, review checks, CLI, and a safe demo fixture. Publishing, scraping, sending, and outreach automation are outside scope.
+## What You Get
 
-## What It Includes
+- Demo-style launch post
+- Comparison post
+- FAQ copy
+- Landing page angle
+- Truth model JSON
+- Review report for missing evidence, weak CTAs, claim conflicts, and unsupported comparisons
 
-1. `packages/launchpack-core` defines the compiler schema, normalize step, asset compilers, review checks, and Markdown/JSON export.
-2. `packages/launchpack-cli` compiles a local JSON product source or Markdown README into reviewable output files.
-3. `examples/bugreplay` is the safe demo fixture and generated output target.
+## Repository Layout
+
+- `packages/launchpack-core` contains the compiler schema, normalize step, asset compilers, review checks, and exporters.
+- `packages/launchpack-cli` contains the local command-line interface.
+- `examples/bugreplay` is the safe demo fixture and generated output target.
 
 ## Quick Start
 
 Current public preview path before npm publishing:
 
 ```bash
-git clone <your-fork-or-repo-url>
-cd <repo-folder>
+git clone https://github.com/ykd0926/launchpack.git
+cd launchpack
 npm.cmd run setup:launchpack
 npm.cmd run build:launchpack
 npm.cmd run demo:launchpack
 ```
 
-The CLI output is written to:
+The demo writes output to:
 
-1. `examples/bugreplay/output/truth-model.json`
-2. `examples/bugreplay/output/launch-pack.md`
-3. `examples/bugreplay/output/launch-pack.json`
-4. `examples/bugreplay/output/review-report.json`
+- `examples/bugreplay/output/truth-model.json`
+- `examples/bugreplay/output/launch-pack.md`
+- `examples/bugreplay/output/launch-pack.json`
+- `examples/bugreplay/output/review-report.json`
+
+## Why It Exists
+
+Most product launches drift:
+
+- the README says one thing
+- the website says another
+- the Product Hunt copy gets rewritten again
+- social posts overclaim because proof is scattered
+- FAQs are written after users object
+
+LaunchPack keeps the product story, claims, evidence, assets, and review issues as separate objects so launch copy can be inspected before anyone uses it publicly.
 
 ## What It Is Not
 
-This local CLI/SDK preview is not:
+LaunchPack is not:
 
-1. CRM
-2. lead scraping
-3. auto-posting
-4. cold DM automation
-5. contact-list enrichment
-6. email sending
-7. a generic AI writer
+- a CRM
+- lead scraping
+- auto-posting
+- cold DM automation
+- contact-list enrichment
+- email sending
+- a generic AI writer
 
-Customer lists, browser publishing, social-platform automation, and outreach automation are outside this preview.
+It does not send email, collect prospects, open social platforms, or publish anything for you.
 
-## Review Guardrails
+## Input
 
-The compiler keeps claims, evidence, launch assets, and review issues as separate objects. The review pass can flag:
+Use a local JSON product source:
 
-1. `missing_evidence`
-2. `weak_cta`
-3. `claim_conflict`
-4. `unsupported_comparison`
+```json
+{
+  "name": "BugReplay",
+  "tagline": "Turn vague browser bug reports into local replay packets.",
+  "primaryCta": "Open the local demo",
+  "materials": [
+    {
+      "id": "source-readme",
+      "sourceType": "readme",
+      "title": "README",
+      "content": "BugReplay records a local replay packet with console logs, network breadcrumbs, and reproduction steps."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-local-replay-packet",
+      "sourceId": "source-readme",
+      "evidenceType": "feature",
+      "quote": "Records a local replay packet with console logs, network breadcrumbs, and reproduction steps.",
+      "strength": "high"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-local-replay-packet",
+      "statement": "BugReplay turns a screenshot-only report into a local replay packet with logs and steps.",
+      "evidenceIds": ["ev-local-replay-packet"]
+    }
+  ]
+}
+```
+
+You can also pass a local Markdown README:
+
+```bash
+node packages/launchpack-cli/dist/cli.js compile ./README.md --out ./out/readme-launch
+```
+
+## Output Example
+
+```md
+## Demo Post
+
+Before: Browser bug reports often arrive as screenshots without console context.
+After: BugReplay turns a screenshot-only report into a local replay packet with logs and steps.
+Proof: Records a local replay packet with console logs, network breadcrumbs, and reproduction steps.
+Use it when you need to turn a screenshot-only bug report into reproducible steps before launch.
+
+CTA: Open the local demo
+```
+
+When inputs are weak, the review pass can flag:
+
+- `missing_evidence`
+- `weak_cta`
+- `claim_conflict`
+- `unsupported_comparison`
 
 Comparison assets require competitor or workflow comparison evidence. Product claim evidence alone is not enough to approve a `comparison_post`.
 
-## Docs
+## SDK Shape
 
-1. `docs/open-source-launchpack-readme.md`
-2. `docs/open-source-launchpack-mvp.md`
+```ts
+import {
+  compileLaunchPack,
+  normalizeProductSource,
+  exportLaunchPackMarkdown,
+  exportLaunchPackJson,
+} from "@launchpack/core";
+
+const truthModel = normalizeProductSource(productSource);
+const pack = compileLaunchPack(truthModel);
+
+console.log(exportLaunchPackMarkdown(pack));
+console.log(exportLaunchPackJson(pack));
+```
 
 ## After npm Publish
 
-This repository is ready to be shown as a public GitHub preview after review, but the npm package is not published. Do not treat `npx launchpack` as available until a future npm release is actually cut.
+The package is not published yet. After a future npm release, the intended install-free command will be:
+
+```bash
+npx launchpack compile ./examples/bugreplay/product.json --out ./out/bugreplay
+```
 
 ## License
 
-MIT License. See `LICENSE`.
+MIT License. See [LICENSE](./LICENSE).

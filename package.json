@@ -6,9 +6,9 @@
   "scripts": {
     "verify:root": "node scripts/verify-open-source-root-entry.mjs",
     "verify:public": "node scripts/verify-public-github-readiness.mjs",
-    "lint": "npm run verify:root && npm run lint:launchpack && npm --prefix apps/web run lint",
-    "build": "npm run build:launchpack && npm --prefix apps/web run build",
-    "test": "npm run verify:root && npm run test:launchpack",
+    "lint": "npm run verify:root && npm run lint:launchpack",
+    "build": "npm run build:launchpack",
+    "test": "npm run verify:root && npm run verify:public && npm run test:launchpack",
     "setup:launchpack": "npm --prefix packages/launchpack-core install && npm --prefix packages/launchpack-cli install && npm run build:launchpack",
     "lint:launchpack": "npm --prefix packages/launchpack-core run lint && npm --prefix packages/launchpack-cli run lint",
     "build:launchpack": "npm --prefix packages/launchpack-core run build && npm --prefix packages/launchpack-cli run build",

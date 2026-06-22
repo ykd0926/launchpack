@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 
 const packageJson = JSON.parse(await readFile("package.json", "utf8"));
 const readme = await readFile("README.md", "utf8");
+const readmeZh = await readFile("README.zh-CN.md", "utf8");
 const gitignore = await readFile(".gitignore", "utf8");
 
 assert.equal(packageJson.private, true, "root package must stay private");
@@ -29,13 +30,15 @@ assert.match(
 
 assert.match(
   readme,
-  /Turn your README, website copy, and screenshots into an evidence-backed launch pack\./,
+  /Stop rewriting launch copy by hand\./,
   "README should expose the open-source positioning line",
 );
-assert.match(readme, /local CLI\/SDK preview/, "README should identify this as a local preview");
 assert.match(readme, /packages\/launchpack-core/, "README should link the core package");
 assert.match(readme, /packages\/launchpack-cli/, "README should link the CLI package");
 assert.match(readme, /examples\/bugreplay/, "README should link the safe demo");
+assert.match(readme, /README\.zh-CN\.md/, "English README should link the Chinese README");
+assert.match(readmeZh, /不用再手工反复改首发文案/, "Chinese README should explain the user-facing value");
+assert.match(readmeZh, /README\.md/, "Chinese README should link the English README");
 
 for (const command of [
   /npm\.cmd run setup:launchpack/,
@@ -45,7 +48,16 @@ for (const command of [
   assert.match(readme, command, `README should include local command: ${command}`);
 }
 
-for (const ignoredPath of ["node_modules/", "dist/", ".next/", "examples/bugreplay/output/"]) {
+for (const ignoredPath of [
+  "node_modules/",
+  "dist/",
+  ".next/",
+  ".github/",
+  "apps/web/",
+  "docs/",
+  "packages/personal-signal-research/",
+  "examples/bugreplay/output/",
+]) {
   assert.match(gitignore, new RegExp(escapeRegExp(ignoredPath)), `.gitignore should ignore ${ignoredPath}`);
 }
 

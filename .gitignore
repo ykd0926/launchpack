@@ -1,11 +1,14 @@
 node_modules/
 dist/
 .next/
+.github/
 apps/web/.next-dev-check/
 apps/web/*.log
 apps/web/public/generated/
+apps/web/
 docs/generated/
 docs/customer-validation/
+docs/
 out/
 coverage/
 .turbo/
@@ -22,6 +25,12 @@ tmp/
 output/
 artifacts/
 scripts/customer-validation/
+packages/personal-signal-research/
+00-AI读取入口.md
+AGENTS.md
+DESIGN.md
+design-qa.md
+next-ai-prompt.md
 *.mp4
 npm-debug.log*
 yarn-debug.log*
