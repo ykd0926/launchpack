@@ -1,0 +1,54 @@
+{
+  "version": "2026-06-02",
+  "project": "AI冷启动分发资产编译器",
+  "currentFocus": "Harness scaffold is in place and the first persisted runtime exists under apps/web. The frontstage product direction now follows the user's guided reference flow: / is the upload-first product materials page, /projects/[projectId]/assets is the platform material pack workbench, and /projects/[projectId]/export is the final material preview plus assisted distribution confirmation page. The UI should keep product materials -> truth model -> platform material pack -> distribution execution -> result feedback, while hiding advanced evidence, platform boundaries, and execution receipts under progressive disclosure. Next meaningful work: make first-page upload/source ingest functional in this simplified language, then replace deterministic BugReplay preview art with generated per-product image/video thumbnails.",
+  "activeWorkstreams": [
+    {
+      "id": "truth-model",
+      "status": "planned",
+      "owner": "truth-model-architect"
+    },
+    {
+      "id": "market-intelligence",
+      "status": "planned",
+      "owner": "market-intel"
+    },
+    {
+      "id": "publicity-and-launch",
+      "status": "planned",
+      "owner": "publicity-chief"
+    },
+    {
+      "id": "operations-and-feedback",
+      "status": "planned",
+      "owner": "operations-producer"
+    },
+    {
+      "id": "design-system",
+      "status": "planned",
+      "owner": "design-director"
+    },
+    {
+      "id": "engineering-and-automation",
+      "status": "active",
+      "owner": "engineering-architect"
+    },
+    {
+      "id": "external-research",
+      "status": "planned",
+      "owner": "web-research"
+    }
+  ],
+  "memoryIndex": [
+    ".github/state/memory/decision-log.md",
+    ".github/state/memory/market-intel.md",
+    ".github/state/memory/design-notes.md",
+    ".github/state/memory/ops-experiments.md",
+    ".github/state/memory/session-handoff.md"
+  ],
+  "openQuestions": [
+    "Should apps/web continue with file-backed JSON persistence for MVP, or move next to SQLite/Postgres for truth model and export history?",
+    "How much of launch pack compilation should stay rule-based versus model-based in MVP?",
+    "Which external sources deserve repeatable Scrapling workflows first?"
+  ]
+}

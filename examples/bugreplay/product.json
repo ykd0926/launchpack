@@ -1,0 +1,124 @@
+{
+  "id": "bugreplay",
+  "name": "BugReplay",
+  "tagline": "Turn vague browser bug reports into local replay packets.",
+  "productUrl": "https://example.com/bugreplay",
+  "primaryCta": "Open the local demo",
+  "audiences": [
+    "Indie developers",
+    "Small SaaS teams"
+  ],
+  "jobsToBeDone": [
+    "turn a screenshot-only bug report into reproducible steps before launch"
+  ],
+  "painPoints": [
+    "Browser bug reports often arrive as screenshots without console context.",
+    "Maintainers lose time asking for reproduction details across chat threads."
+  ],
+  "objections": [
+    "Will this upload private bug reports to another service?",
+    "Is the replay packet based on evidence or a generated story?"
+  ],
+  "materials": [
+    {
+      "id": "source-readme",
+      "sourceType": "readme",
+      "title": "README",
+      "content": "BugReplay records a local replay packet with console logs, network breadcrumbs, and reproduction steps. The demo runs locally and does not claim real customers, revenue, or production incident outcomes."
+    },
+    {
+      "id": "source-screenshot",
+      "sourceType": "screenshot",
+      "title": "Replay timeline screenshot",
+      "content": "The screenshot shows a browser console log and step timeline side by side."
+    },
+    {
+      "id": "source-changelog",
+      "sourceType": "changelog",
+      "title": "0.1.0 changelog",
+      "content": "Initial local export writes a markdown replay summary and a JSON evidence bundle."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-local-replay-packet",
+      "sourceId": "source-readme",
+      "evidenceType": "feature",
+      "quote": "Records a local replay packet with console logs, network breadcrumbs, and reproduction steps.",
+      "strength": "high"
+    },
+    {
+      "id": "ev-no-real-customer-claims",
+      "sourceId": "source-readme",
+      "evidenceType": "note",
+      "quote": "The demo runs locally and does not claim real customers, revenue, or production incident outcomes.",
+      "strength": "high"
+    },
+    {
+      "id": "ev-timeline-screenshot",
+      "sourceId": "source-screenshot",
+      "evidenceType": "screenshot",
+      "quote": "Browser console log and step timeline are shown side by side.",
+      "strength": "medium"
+    },
+    {
+      "id": "ev-markdown-json-export",
+      "sourceId": "source-changelog",
+      "evidenceType": "changelog",
+      "quote": "Initial local export writes a markdown replay summary and a JSON evidence bundle.",
+      "strength": "medium"
+    },
+    {
+      "id": "ev-manual-thread-comparison",
+      "sourceId": "source-readme",
+      "evidenceType": "comparison",
+      "quote": "The README positions BugReplay against screenshot-only chat threads that lack console and network context.",
+      "strength": "medium"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-local-replay-packet",
+      "statement": "BugReplay turns a screenshot-only report into a local replay packet with logs and steps.",
+      "evidenceIds": [
+        "ev-local-replay-packet",
+        "ev-timeline-screenshot"
+      ]
+    },
+    {
+      "id": "claim-safe-demo-boundary",
+      "statement": "BugReplay's demo does not claim real customers, revenue, or production incident outcomes.",
+      "evidenceIds": [
+        "ev-no-real-customer-claims"
+      ]
+    },
+    {
+      "id": "claim-export-pack",
+      "statement": "BugReplay exports a markdown replay summary and JSON evidence bundle.",
+      "evidenceIds": [
+        "ev-markdown-json-export"
+      ]
+    }
+  ],
+  "competitors": [
+    {
+      "id": "manual-screenshot-thread",
+      "name": "Screenshot-only bug report thread",
+      "sourceUrl": "https://example.com/manual-bug-report-thread",
+      "note": "A workflow anchor for the demo, not a named real competitor claim.",
+      "evidenceIds": [
+        "ev-manual-thread-comparison"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "screenshot-timeline",
+      "title": "Replay timeline",
+      "description": "Local timeline with console logs and reproduction steps.",
+      "evidenceIds": [
+        "ev-timeline-screenshot"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "launchpack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "launchpack": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "npm --prefix ../launchpack-core run build && tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node test/launchpack-cli.contract.mjs"
+  },
+  "dependencies": {
+    "@launchpack/core": "file:../launchpack-core"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.25",
+    "typescript": "^5.9.3"
+  }
+}
